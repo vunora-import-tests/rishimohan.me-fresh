@@ -3,8 +3,12 @@ import classnames from "classnames";
 import {SpinnerIcon, ArrowIcon} from "lib/icons"
 import {NextSeo} from "next-seo"
 import Link from "next/link"
+import { fetchPage, useFields, readVunoraVisitorId } from "../../lib/vunora"
+import { useRouter } from "next/router"
 
 export default function Splash() {
+  const { data: cmsPage } = fetchPage("experiments/splash-screen", { locale: useRouter().locale, visitorId: readVunoraVisitorId() })
+  const f = useFields(cmsPage)
   const [loaded, setLoaded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showContent, setShowContent] = useState(false);
@@ -35,18 +39,15 @@ export default function Splash() {
               "py-1 rounded-lg text-gray-500 dark:text-gray-500 shadow-gray-200/10 flex items-center"
             )}>
 
-            <span className="w-5 h-5 rotate-180">{ArrowIcon}</span>View all experiments
+            <span className="w-5 h-5 rotate-180">{ArrowIcon}</span>{f.text_1 ?? 'View all experiments'}
           </Link>
           <div>
-            <h1 className="text-4xl font-black">Splash Screen</h1>
+            <h1 className="text-4xl font-black">{f.heading_1 ?? 'Splash Screen'}</h1>
             <p className="mt-10 text-lg opacity-50">
-              A simple splash screen implementation for Web apps. It uses
-              Tailwind CSS and React's state for animations.
+              {f.para_1 ?? 'A simple splash screen implementation for Web apps. It uses Tailwind CSS and React\'s state for animations.'}
             </p>
             <p className="mt-10 text-lg opacity-50">
-              I plan to eventually release it as a separate NPM package which
-              can just be imported and ready to use. Till then it'll go under
-              interations until it's right.
+              {f.para_2 ?? 'I plan to eventually release it as a separate NPM package which can just be imported and ready to use. Till then it\'ll go under interations until it\'s right.'}
             </p>
           </div>
           <div className="mt-8">
@@ -56,7 +57,7 @@ export default function Splash() {
               )}
               onClick={() => window.location.reload()}
             >
-              Preview again
+              {f.button_label_1 ?? 'Preview again'}
             </button>
           </div>
         </div>
@@ -67,7 +68,7 @@ export default function Splash() {
   return (
     <>
       <NextSeo
-        title="Splash Screen - Rishi Mohan"
+        title={f.nextseo_title_1 ?? 'Splash Screen - Rishi Mohan'}
         description="An open-source splash screen implementation for web apps made in Tailwind CSS and React"
         openGraph={{
           site_name: "Hi, I'm Rishi Mohan!",
@@ -95,7 +96,7 @@ export default function Splash() {
               )}
             >
               <img
-                src="/images/experiments/kizie-icon.png"
+                src={f.image_src_1 ?? '/images/experiments/kizie-icon.png'}
                 className="w-[64px] h-[64px] shadow-lg rounded-2xl"
               />
             </div>

@@ -15,6 +15,8 @@ import { BlogList } from "components";
 import { getAllPosts } from "pages/api/blog";
 import { getAllProjects } from "pages/api/projects";
 import { ContentWrapper, Button } from "ui";
+import { fetchPage, useFields, readVunoraVisitorId } from "../lib/vunora";
+import { useRouter } from "next/router";
 
 const TIMELINE = [
   {
@@ -57,7 +59,14 @@ const TIMELINE = [
   },
 ];
 
-const IMAGES = [
+
+
+
+export default function Home({ allPosts, allProjects, post }) {
+  // Vunora: this page stays statically generated. The visitor variant arrives from the browser refetch below, so getStaticProps is left as you wrote it.
+  const { data: cmsPage } = fetchPage("home", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const IMAGES = [
   {
     src: "/images/pages/home/rishi-goa-1.jpg",
     place: "Nice, France",
@@ -79,18 +88,17 @@ const IMAGES = [
     className: "md:rotate-[-2deg]",
   },
 ];
-
-const INFO = [
+  const INFO = [
   {
     text: (
       <>
-        Founder at{" "}
+        {f.text_4 ?? 'Founder at'}{" "}
         <Link
           target="_blank"
           href="https://daskrad.com"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          DaSkrad
+          {f.text_5 ?? 'DaSkrad'}
         </Link>
       </>
     ),
@@ -98,12 +106,12 @@ const INFO = [
     className: "bg-slate-50 text-slate-800",
   },
   {
-    text: "From India, based in Berlin",
+    text: (f.text_7 ?? 'From India, based in Berlin'),
     icon: <MapPinSimple />,
     className: "bg-yellow-50 text-yellow-800",
   },
   {
-    text: "Indie-hacking, Design & Engineering",
+    text: (f.text_8 ?? 'Indie-hacking, Design & Engineering'),
     icon: <Asterisk />,
     className: "bg-purple-50 text-purple-800",
   },
@@ -111,21 +119,21 @@ const INFO = [
   {
     text: (
       <>
-        Building{" "}
+        {f.text_1 ?? 'Building'}{" "}
         <Link
           target="_blank"
           href="https://pika.style"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          Pika
+          {f.text_9 ?? 'Pika'}
         </Link>{" "}
-        and{" "}
+        {f.text_10 ?? 'and'}{" "}
         <Link
           target="_blank"
           href="https://orshot.com"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          Orshot
+          {f.text_11 ?? 'Orshot'}
         </Link>
       </>
     ),
@@ -135,13 +143,13 @@ const INFO = [
   {
     text: (
       <>
-        Previously at{" "}
+        {f.text_12 ?? 'Previously at'}{" "}
         <Link
           target="_blank"
           href="https://graph.one"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          Borg
+          {f.text_13 ?? 'Borg'}
         </Link>
         ,{" "}
         <Link
@@ -149,15 +157,15 @@ const INFO = [
           href="https://bigbinary.com"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          BigBinary
+          {f.text_14 ?? 'BigBinary'}
         </Link>{" "}
-        and{" "}
+        {f.text_15 ?? 'and'}{" "}
         <Link
           target="_blank"
           href="https://instahyre.com"
           className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
         >
-          Instahyre
+          {f.text_16 ?? 'Instahyre'}
         </Link>
       </>
     ),
@@ -171,7 +179,7 @@ const INFO = [
         href="https://twitter.com/thelifeofrishi"
         className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
       >
-        Thoughts on Twitter
+        {f.text_17 ?? 'Thoughts on Twitter'}
       </Link>
     ),
     icon: <XLogo />,
@@ -184,73 +192,70 @@ const INFO = [
         href="https://instagram.com/thelifeofrishi"
         className="underline underline-offset-[4px] decoration-gray-200 decoration-[1px] hover:decoration-current"
       >
-        Adventures on Instagram
+        {f.text_18 ?? 'Adventures on Instagram'}
       </Link>
     ),
     icon: <InstagramLogo />,
     className: "text-orange-900 bg-orange-50",
   },
 ];
-
-const APPEARANCES = [
+  const APPEARANCES = [
     {
-    title: "From Side Hustles to $6.2K MRR: How Rishi Mohan Built Orshot",
+    title: (f.text_20 ?? 'From Side Hustles to $6.2K MRR: How Rishi Mohan Built Orshot'),
     href: "https://www.fakemayo.com/p/from-side-hustles-to-6-2k-mrr-how-rishi-mohan-built-orshot",
-    publication: "Interview with Jakob",
-    type: "Interview",
+    publication: (f.text_21 ?? 'Interview with Jakob'),
+    type: (f.text_22 ?? 'Interview'),
   },
   {
-    title: "He Built Profitable SaaS Solo While Travelling the World",
+    title: (f.text_23 ?? 'He Built Profitable SaaS Solo While Travelling the World'),
     href: "https://www.youtube.com/watch?v=kCYsD9_jK6w",
-    publication: "Podcast with Manu",
-    type: "Podcast",
+    publication: (f.text_24 ?? 'Podcast with Manu'),
+    type: (f.text_25 ?? 'Podcast'),
   },
   {
-    title: "I Built A Screenshots App On The Side And Grew It To $3.8K/Month",
+    title: (f.text_26 ?? 'I Built A Screenshots App On The Side And Grew It To $3.8K/Month'),
     href: "https://www.starterstory.com/stories/pika",
-    publication: "StarterStory",
-    type: "Interview",
+    publication: (f.text_27 ?? 'StarterStory'),
+    type: (f.text_28 ?? 'Interview'),
   },
   {
-    title: "Side Hustler Who Built an App that generates $2K MRR",
+    title: (f.text_29 ?? 'Side Hustler Who Built an App that generates $2K MRR'),
     href: "https://thehustlers.substack.com/p/30-side-hustler-who-built-an-app",
-    publication: "The Hustlers",
-    type: "Interview",
+    publication: (f.text_30 ?? 'The Hustlers'),
+    type: (f.text_31 ?? 'Interview'),
   },
   {
-    title: "Self teaching how to code and growing a side project to 4000$ MRR",
+    title: (f.text_32 ?? 'Self teaching how to code and growing a side project to 4000$ MRR'),
     href: "https://open.spotify.com/episode/1t58f1SkAPF1cbD5xAcTbK",
-    publication: "Founder Stories",
-    type: "Podcast",
+    publication: (f.text_33 ?? 'Founder Stories'),
+    type: (f.text_34 ?? 'Podcast'),
   },
   {
     title:
-      "How One Expertimental App Pika.Style Turned into a Business Project",
+      (f.text_35 ?? 'How One Expertimental App Pika.Style Turned into a Business Project'),
     href: "https://en.trafficcardinal.com/post/25k-year-how-one-expertimental-app-pika-style-turned-into-a-business-project-interview-with-rishi-mohan",
-    publication: "Traffic Cardinal",
-    type: "Interview",
+    publication: (f.text_36 ?? 'Traffic Cardinal'),
+    type: (f.text_37 ?? 'Interview'),
   },
   {
-    title: "Interview with the founder of Pika Style",
+    title: (f.text_38 ?? 'Interview with the founder of Pika Style'),
     href: "https://boringcashcow.com/interview/interview-with-the-founder-of-pika-style",
-    publication: "BoringCashCow",
-    type: "Interview",
+    publication: (f.text_39 ?? 'BoringCashCow'),
+    type: (f.text_40 ?? 'Interview'),
   },
   {
-    title: "Rishi Grows Pika to $700 MRR in Only 7 Months",
+    title: (f.text_41 ?? 'Rishi Grows Pika to $700 MRR in Only 7 Months'),
     href: "https://founderbeats.com/micro-saas-screenshots-to-images-pika",
-    publication: "FounderBeats",
-    type: "Interview",
+    publication: (f.text_42 ?? 'FounderBeats'),
+    type: (f.text_43 ?? 'Interview'),
   },
   {
-    title: "Discover One Amazing Creator Everyday #Creator61",
+    title: (f.text_44 ?? 'Discover One Amazing Creator Everyday #Creator61'),
     href: "https://fueler.io/blog/discover-one-amazing-creator-everyday-creator61",
-    publication: "Fueler",
-    type: "Interview",
+    publication: (f.text_45 ?? 'Fueler'),
+    type: (f.text_46 ?? 'Interview'),
   },
 ];
-
-export default function Home({ allPosts, allProjects, post }) {
   return (
     <div className="grid md:grid-cols-1 mt-0 md:mt-4">
       <ContentWrapper
@@ -259,9 +264,9 @@ export default function Home({ allPosts, allProjects, post }) {
       >
         <div className="">
           <h2 className="mb-3 md:mb-4 text-3xl">
-            <span className="opacity-70">Hi 👋, I'm </span>
+            <span className="opacity-70">{f.text_47 ?? 'Hi 👋, I\'m'} </span>
             <span className="font-bold text-black dark:text-white">
-              Rishi Mohan!
+              {f.text_48 ?? 'Rishi Mohan!'}
             </span>
           </h2>
           <div className="flex flex-wrap gap-2 text-sm">
@@ -281,7 +286,7 @@ export default function Home({ allPosts, allProjects, post }) {
         </div>
         <div className="pt-6 pb-2">
           <h2 className="text-xl font-medium text-black dark:text-white mb-4">
-            Side-projects
+            {f.heading_2 ?? 'Side-projects'}
           </h2>
           <div className="mt-4 grid grid-cols-2 md:grid-cols-3 gap-4">
             {allProjects?.map((project) => (
@@ -339,7 +344,7 @@ export default function Home({ allPosts, allProjects, post }) {
                       {project?.status === "Active" ? (
                         <div
                           className="w-[8px] h-[8px] rounded-full bg-green-500"
-                          title="Active"
+                          title={f.div_title_1 ?? 'Active'}
                         />
                       ) : (
                         ""
@@ -359,10 +364,10 @@ export default function Home({ allPosts, allProjects, post }) {
         <div className="pt-8 pb-2">
           <div className="flex items-center gap-3 pb-3">
             <h2 className=" text-xl font-medium text-black dark:text-white">
-              Blog
+              {f.heading_1 ?? 'Blog'}
             </h2>
             <Button variant="secondary" className="text-sm" href="/blog" as="a">
-              View all blog posts →
+              {f.button_label_1 ?? 'View all blog posts →'}
             </Button>
           </div>
           <BlogList data={allPosts?.slice(0, 12)} activeSlug={post?.slug} />
@@ -370,7 +375,7 @@ export default function Home({ allPosts, allProjects, post }) {
         <div className="pt-8 pb-2">
           <div className="flex items-center gap-3 pb-3">
             <h2 className=" text-xl font-medium text-black dark:text-white">
-              Appearances
+              {f.heading_3 ?? 'Appearances'}
             </h2>
           </div>
 
@@ -444,24 +449,23 @@ export default function Home({ allPosts, allProjects, post }) {
         <div>
           <div className="flex items-center mt-10 gap-3">
             <h2 className=" text-xl font-medium text-black dark:text-white">
-              Photos
+              {f.heading_4 ?? 'Photos'}
             </h2>
             <Link
               className="bg-transparent border-gray-200 dark:border-gray-700/70 border text-sm px-2 py-px rounded-lg flex gap-1 items-center"
               href="https://instagram.com/thelifeofrishi"
               target="_blank"
             >
-              <InstagramLogo /> Instagram
+              <InstagramLogo /> {f.text_19 ?? 'Instagram'}
               <ArrowSquareOut />
             </Link>
           </div>
 
           <div className="mt-2 mb-8">
             <p>
-              I love to travel and take photos. I also have been maintaining a
-              map of all the places I've been to, you can{" "}
+              {f.para_1 ?? 'I love to travel and take photos. I also have been maintaining a map of all the places I\'ve been to, you can'}{" "}
               <Link className="border-b" href="/map">
-                check it here
+                {f.text_53 ?? 'check it here'}
               </Link>
             </p>
           </div>
