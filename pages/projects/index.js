@@ -2,13 +2,18 @@ import { NextSeo } from "next-seo";
 import { WorkList } from "components";
 import { getAllProjects } from "pages/api/projects";
 import { ContentWrapper } from "ui";
+import { fetchPage, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useRouter } from "next/router";
 
 export default function Home({ allProjects }) {
+  // Vunora: this page stays statically generated. The visitor variant arrives from the browser refetch below, so getStaticProps is left as you wrote it.
+  const { data: cmsPage } = fetchPage("projects", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <>
       <NextSeo
-        title="Projects – Rishi Mohan"
-        description="A list of all my side-projects, mostly written in React.js, React Native, Next.js and TailwindCSS."
+        title={f.nextseo_title_1 ?? 'Projects – Rishi Mohan'}
+        description={f.nextseo_description_1 ?? 'A list of all my side-projects, mostly written in React.js, React Native, Next.js and TailwindCSS.'}
         openGraph={{
           site_name: "Projects – Rishi Mohan",
           title: "Projects – Rishi Mohan",

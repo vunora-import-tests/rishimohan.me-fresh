@@ -2,18 +2,22 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowIcon } from "lib/icons";
 import { NextSeo } from "next-seo";
+import { fetchPage, useFields, readVunoraVisitorId } from "../../lib/vunora";
+import { useRouter } from "next/router";
 
 export default function Modal() {
+  const { data: cmsPage } = fetchPage("experiments/modal", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [modal, setModal] = useState(false);
 
   const RenderModal = () => {
     const dummy = [
-      { title: "General", icon: GeneralIcon },
-      { title: "Display", icon: DisplayIcon },
-      { title: "Content", icon: ContentIcon },
-      { title: "Profile", icon: ProfileIcon },
-      { title: "Subscription", icon: SubscriptionIcon },
-      { title: "Shortcuts", icon: ShortcutsIcon },
+      { title: (f.text_1 ?? 'General'), icon: GeneralIcon },
+      { title: (f.text_2 ?? 'Display'), icon: DisplayIcon },
+      { title: (f.text_3 ?? 'Content'), icon: ContentIcon },
+      { title: (f.text_4 ?? 'Profile'), icon: ProfileIcon },
+      { title: (f.text_5 ?? 'Subscription'), icon: SubscriptionIcon },
+      { title: (f.text_6 ?? 'Shortcuts'), icon: ShortcutsIcon },
     ];
 
     return (
@@ -26,7 +30,7 @@ export default function Modal() {
           <div className="py-2 border-b border-gray-300/40 dark:border-gray-800/50 px-3 flex items-center justify-between">
             <div className="text-gray-500 flex items-center">
               <span className="opacity-40 w-4 h-4 mr-2">{PreferencesIcon}</span>
-              Preferences
+              {f.text_7 ?? 'Preferences'}
             </div>
             <div
               className="text-gray-400 dark:text-gray-600 text-sm hover:text-gray-500 cursor-pointer w-5 h-5"
@@ -58,7 +62,7 @@ export default function Modal() {
 
   return <>
     <NextSeo
-      title="Modal Component - Rishi Mohan"
+      title={f.nextseo_title_1 ?? 'Modal Component - Rishi Mohan'}
       description="An open-source modal component implementation for web apps made in Tailwind CSS and React"
       openGraph={{
         site_name: "Hi, I'm Rishi Mohan!",
@@ -72,12 +76,12 @@ export default function Modal() {
         onClick={() => setModal(true)}
         className="border px-4 py-2 dark:border-gray-800 border-gray-300 hover:border-gray-400/80 bg-white text-gray-500 dark:bg-gray-800/50 dark:hover:border-gray-700 rounded-lg dark:text-gray-500 shadow-sm dark:shadow"
       >
-        Open modal
+        {f.button_label_1 ?? 'Open modal'}
       </button>
       <div className="mt-5 opacity-30 text-sm">
         <Link href="/experiments" className="flex items-center">
 
-          <span className="w-4 h-4 rotate-180 mr-1">{ArrowIcon}</span>Back to experiments
+          <span className="w-4 h-4 rotate-180 mr-1">{ArrowIcon}</span>{f.text_8 ?? 'Back to experiments'}
         </Link>
       </div>
     </div>
