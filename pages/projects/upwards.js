@@ -1029,7 +1029,7 @@ export default function Upwards() {
           <div className="relative max-w-[880px] mx-auto px-5 text-center md:pt-6">
             <div className="rise inline-flex items-center gap-2.5" style={{ "--i": 0 }}>
               <img
-                src="/images/work/show/upwards-icon.png"
+                src={f.image_src_2 ?? '/images/work/show/upwards-icon.png'}
                 alt={f.image_alt_4 ?? 'Upwards app icon'}
                 onClick={() => setSpin(true)}
                 onAnimationEnd={() => setSpin(false)}
@@ -1203,7 +1203,7 @@ export default function Upwards() {
           />
           <div className="relative max-w-[880px] mx-auto px-5 text-center">
             <img
-              src="/images/work/show/upwards-icon.png"
+              src={f.image_src_3 ?? '/images/work/show/upwards-icon.png'}
               alt=""
               className="mx-auto w-16 h-16 drop-shadow-[0_12px_20px_oklch(0.58_0.15_55/0.28)]"
             />
