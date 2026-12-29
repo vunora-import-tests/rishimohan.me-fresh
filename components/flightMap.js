@@ -6,6 +6,8 @@ import clsx from "clsx";
 import world from "world-atlas/countries-110m.json";
 import data from "data/flights.json";
 import AnchorHeading from "components/anchorHeading";
+import { fetchPage, useFields, readVunoraVisitorId } from "../lib/vunora";
+import { useRouter } from "next/router";
 
 const WIDTH = 960;
 const HEIGHT = 520;
@@ -180,6 +182,8 @@ function RankList({ title, items }) {
 }
 
 export default function FlightMap() {
+  const { data: cmsPage } = fetchPage("map", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [year, setYear] = useState(null);
   const [mode, setMode] = useState("all");
   const [hovered, setHovered] = useState(null);
@@ -258,30 +262,29 @@ export default function FlightMap() {
         <div className="text-xs font-semibold uppercase tracking-wider mb-2 flex items-center gap-1.5">
           <ModeIcon mode="flight" size={13} />
           {hasTrains && <ModeIcon mode="train" size={13} />}
-          <span className="opacity-60">{years[0]} → today</span>
+          <span className="opacity-60">{years[0]} {f.flight_map_text_5 ?? '→ today'}</span>
         </div>
         <AnchorHeading
           id="on-the-move"
           className="mb-3 text-2xl md:text-3xl font-bold"
         >
-          On the move
+          {f.flight_map_text_6 ?? 'On the move'}
         </AnchorHeading>
         <p className="mb-8 opacity-70 leading-[1.7]">
-          Every flight{hasTrains && " and long-distance train"} I've taken since{" "}
-          {years[0]}, pieced together from old boarding passes, tickets and
-          booking emails.
+          {f.flight_map_para_1 ?? 'Every flight'}{hasTrains && (' ' + (f.flight_map_para_2 ?? 'and long-distance train'))} {f.flight_map_para_3 ?? 'I\'ve taken since'}{" "}
+          {years[0]}{f.flight_map_para_4 ?? ', pieced together from old boarding passes, tickets and booking emails.'}
         </p>
 
         {hasTrains && (
           <div
             className="inline-flex p-1 mb-5 rounded-xl bg-gray-500/10 text-sm"
             role="tablist"
-            aria-label="Filter by mode"
+            aria-label={f.flight_map_div_aria_label_1 ?? 'Filter by mode'}
           >
             {[
-              ["all", "All"],
-              ["flight", "Flights"],
-              ["train", "Trains"],
+              ["all", (f.flight_map_text_7 ?? 'All')],
+              ["flight", (f.flight_map_text_3 ?? 'Flights')],
+              ["train", (f.flight_map_text_2 ?? 'Trains')],
             ].map(([m, label]) => (
               <button
                 key={m}
@@ -305,28 +308,28 @@ export default function FlightMap() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-gray-500/15 rounded-xl border border-gray-500/15 overflow-hidden mb-8">
           {mode === "all" ? (
             <>
-              <Stat mode="flight" value={s.flights} label="flights" />
-              <Stat mode="train" value={s.trains} label="train rides" />
+              <Stat mode="flight" value={s.flights} label={f.flight_map_stat_label_1 ?? 'flights'} />
+              <Stat mode="train" value={s.trains} label={f.flight_map_stat_label_2 ?? 'train rides'} />
             </>
           ) : (
             <>
               <Stat mode={mode} value={list.length} label={MODES[mode].many} />
-              <Stat value={s.cities} label="cities" />
+              <Stat value={s.cities} label={f.flight_map_stat_label_3 ?? 'cities'} />
             </>
           )}
           <Stat
             value={km(s.distance)}
-            unit="km"
+            unit={f.flight_map_stat_unit_1 ?? 'km'}
             label={`${(s.distance / EARTH_KM).toFixed(1)}× around Earth`}
           />
-          <Stat value={s.countries} label="countries" />
+          <Stat value={s.countries} label={f.flight_map_stat_label_4 ?? 'countries'} />
         </div>
 
         {/* Trips per year, doubles as the filter */}
         <div
           className="flex items-end gap-1.5 h-24 mb-1"
           role="tablist"
-          aria-label="Filter by year"
+          aria-label={f.flight_map_div_aria_label_2 ?? 'Filter by year'}
         >
           {bars.map((b) => {
             const selected = year === b.year;
@@ -392,20 +395,20 @@ export default function FlightMap() {
               onClick={() => setYear(null)}
               className="opacity-60 hover:opacity-100 hover:underline truncate"
             >
-              Showing {year} · show all years
+              {f.flight_map_button_label_1 ?? 'Showing'} {year} {f.flight_map_button_label_2 ?? '· show all years'}
             </button>
           ) : (
             <span className="opacity-40 truncate">
-              Tap a year to filter the map
+              {f.flight_map_text_9 ?? 'Tap a year to filter the map'}
             </span>
           )}
           {hasTrains && (
             <span className="flex items-center gap-3 text-xs opacity-70 shrink-0">
               <span className="flex items-center gap-1">
-                <ModeIcon mode="flight" size={12} /> Flight
+                <ModeIcon mode="flight" size={12} /> {f.flight_map_text_4 ?? 'Flight'}
               </span>
               <span className="flex items-center gap-1">
-                <ModeIcon mode="train" size={12} /> Train
+                <ModeIcon mode="train" size={12} /> {f.flight_map_text_1 ?? 'Train'}
               </span>
             </span>
           )}
@@ -418,7 +421,7 @@ export default function FlightMap() {
             viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
             className="w-full h-auto block"
             role="img"
-            aria-label="Map of flight and train routes"
+            aria-label={f.flight_map_svg_aria_label_1 ?? 'Map of flight and train routes'}
           >
             <defs>
               {Object.entries(MODES).map(([m, { color }]) => (
@@ -541,7 +544,7 @@ export default function FlightMap() {
       <div className="max-w-[620px] mx-auto px-5 mt-10">
         <div className="grid sm:grid-cols-2 gap-8 mb-14">
           <RankList
-            title="Most travelled routes"
+            title={f.flight_map_ranklist_title_1 ?? 'Most travelled routes'}
             items={s.routes.slice(0, 5).map((r) => ({
               label: `${cityOf(r.a)} ${r.both ? "⇄" : "→"} ${cityOf(r.b)}`,
               count: r.count,
@@ -569,7 +572,7 @@ export default function FlightMap() {
           id="year-by-year"
           className="mb-6 text-lg font-bold"
         >
-          Year by year
+          {f.flight_map_text_13 ?? 'Year by year'}
         </AnchorHeading>
         <ol className="relative border-l border-gray-500/15 ml-1.5">
           {log
@@ -591,7 +594,7 @@ export default function FlightMap() {
                     {y.year}
                   </span>
                   <span className="text-sm opacity-50">
-                    {countLabel(y)} · {km(y.distance)} km
+                    {countLabel(y)} · {km(y.distance)} {f.flight_map_text_8 ?? 'km'}
                   </span>
                 </button>
                 <div className="flex flex-wrap gap-1.5">

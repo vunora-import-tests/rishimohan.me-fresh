@@ -6,6 +6,8 @@ import TravelPoster, {
   YEARS,
 } from "components/travelPoster";
 import AnchorHeading from "components/anchorHeading";
+import { fetchPage, useFields, readVunoraVisitorId } from "../lib/vunora";
+import { useRouter } from "next/router";
 
 const toDataUrl = (blob) =>
   new Promise((resolve) => {
@@ -58,6 +60,8 @@ function Segmented({ options, value, onChange }) {
 }
 
 export default function PosterSection() {
+  const { data: cmsPage } = fetchPage("map", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [year, setYear] = useState(null);
   const [format, setFormat] = useState("portrait");
   const [busy, setBusy] = useState(null);
@@ -137,11 +141,10 @@ export default function PosterSection() {
     <section className="w-full max-w-[620px] mx-auto px-5 mt-16">
       {fontFaces && <style>{fontFaces}</style>}
       <AnchorHeading as="h3" id="poster" className="mb-1 text-lg font-bold">
-        Poster
+        {f.travel_poster_section_text_1 ?? 'Poster'}
       </AnchorHeading>
       <p className="opacity-60 mb-5 text-sm">
-        A poster of my travels, all time or by year. Copy it or download it as a
-        PNG.
+        {f.travel_poster_section_para_1 ?? 'A poster of my travels, all time or by year. Copy it or download it as a PNG.'}
       </p>
 
       <div className="-mx-5 px-5 mb-3 overflow-x-auto [scrollbar-width:none]">
@@ -166,14 +169,14 @@ export default function PosterSection() {
             disabled={!!busy}
             className="px-3 py-1 rounded-lg border border-gray-500/20 text-sm hover:bg-gray-500/10 disabled:opacity-50"
           >
-            {copied ? "Copied!" : busy === "copy" ? "Copying…" : "Copy image"}
+            {copied ? (f.travel_poster_section_button_label_1 ?? 'Copied!') : busy === "copy" ? (f.travel_poster_section_button_label_2 ?? 'Copying…') : (f.travel_poster_section_button_label_3 ?? 'Copy image')}
           </button>
           <button
             onClick={download}
             disabled={!!busy}
             className="px-3 py-1 rounded-lg bg-gray-900 text-white dark:bg-white dark:text-black text-sm disabled:opacity-50"
           >
-            {busy === "download" ? "Saving…" : "Download PNG"}
+            {busy === "download" ? (f.travel_poster_section_button_label_4 ?? 'Saving…') : (f.travel_poster_section_button_label_5 ?? 'Download PNG')}
           </button>
         </div>
       </div>

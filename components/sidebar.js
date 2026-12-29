@@ -22,35 +22,38 @@ import {
 import clsx from "clsx";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "framer-motion";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
 
 export default function Sidebar() {
+  const sb = fetchSharedBlock("5743a6a0b201ce57");
+  const f = useSharedFields(sb.data);
   const { pathname } = useRouter();
   const [mobileNav, showMobileNav] = useState(false);
   const { theme, setTheme } = useTheme();
 
   const SOCIAL_LINKS = [
     {
-      title: "Email",
+      title: (f.text_4 ?? 'Email'),
       url: "mailto:hi@rishimohan.me",
       icon: <Envelope />,
     },
     {
-      title: "Twitter",
+      title: (f.text_1 ?? 'Twitter'),
       url: "https://twitter.com/thelifeofrishi",
       icon: <TwitterLogo />,
     },
     {
-      title: "Instagram",
+      title: (f.text_2 ?? 'Instagram'),
       url: "https://instagram.com/thelifeofrishi",
       icon: <InstagramLogo />,
     },
     {
-      title: "LinkedIn",
+      title: (f.text_5 ?? 'LinkedIn'),
       url: "https://linkedin.com/in/thelifeofrishi",
       icon: <LinkedinLogo />,
     },
     {
-      title: "Github",
+      title: (f.text_3 ?? 'Github'),
       url: "https://github.com/rishimohan",
       icon: <GithubLogo />,
     },
@@ -61,7 +64,7 @@ export default function Sidebar() {
       title: (
         <div className="md:w-5 md:h-5 flex items-center justify-center">
           <House size={16} className="hidden md:flex" />
-          <span className="flex md:hidden">Home</span>
+          <span className="flex md:hidden">{f.text_6 ?? 'Home'}</span>
         </div>
       ),
       url: "/",
@@ -183,7 +186,7 @@ export default function Sidebar() {
   const renderPrefs = () => {
     return (
       <div>
-        <h4 className="px-4 mt-4 mb-2 text-gray-500">Theme</h4>
+        <h4 className="px-4 mt-4 mb-2 text-gray-500">{f.heading_1 ?? 'Theme'}</h4>
         <div className="mx-4 bg-white dark:bg-[#111] border border-gray-200 rounded-lg cursor-pointer dark:border-gray-800 hover:border-gray-800 dark:hover:border-gray-300">
           <select
             onChange={(e) => setTheme(e.target.value)}
@@ -191,9 +194,9 @@ export default function Sidebar() {
             defaultValue={theme}
             placeholder="Select theme"
           >
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
+            <option value="system">{f.text_10 ?? 'System'}</option>
+            <option value="light">{f.text_11 ?? 'Light'}</option>
+            <option value="dark">{f.text_12 ?? 'Dark'}</option>
           </select>
         </div>
       </div>
@@ -232,7 +235,7 @@ export default function Sidebar() {
             >
               <div className="flex items-center">
                 <House className="mr-2" />
-                Home
+                {f.text_13 ?? 'Home'}
               </div>
             </Button>
             <Button
@@ -242,12 +245,12 @@ export default function Sidebar() {
             >
               <div className="flex items-center">
                 <CaretUp className="mr-2" />
-                Menu
+                {f.text_14 ?? 'Menu'}
               </div>
             </Button>
           </div>
         ) : (
-          "Close"
+          (f.text_15 ?? 'Close')
         )}
       </div>
       <AnimatePresence>

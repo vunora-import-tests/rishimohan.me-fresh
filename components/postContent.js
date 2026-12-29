@@ -1,6 +1,9 @@
 import { ExternalLinkIcon } from "lib/icons";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
 
 export default function PostContent({ post }) {
+  const sb = fetchSharedBlock("c1e18cd6f30824b2");
+  const f = useSharedFields(sb.data);
   return (
     <div
       key={post.title}
@@ -34,7 +37,7 @@ export default function PostContent({ post }) {
           className="w-full py-1 bg-black rounded-lg shadow-lg max-w-[620px] text-white text-lg text-center flex items-center justify-center dark:bg-white dark:text-black"
         >
           <span className="w-5 h-5 mr-2">{ExternalLinkIcon}</span>
-          <span>Visit Link</span>
+          <span>{f.text_1 ?? 'Visit Link'}</span>
         </a>
       ) : (
         ""

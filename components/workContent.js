@@ -1,7 +1,10 @@
 import { ExternalLinkIcon, AppleIcon } from "lib/icons";
 import clsx from "clsx";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
 
 export default function WorkContent({ post }) {
+  const sb = fetchSharedBlock("3bdb170a7aa7a8c9");
+  const f = useSharedFields(sb.data);
   return (
     <div
       key={post.title}
@@ -72,7 +75,7 @@ export default function WorkContent({ post }) {
             className="flex items-center justify-center w-full px-4 py-1 text-base text-center text-white bg-black rounded-lg shadow-lg dark:bg-white dark:text-black"
           >
             <span className="w-5 h-5 mr-2">{ExternalLinkIcon}</span>
-            <span>Web App</span>
+            <span>{f.text_1 ?? 'Web App'}</span>
           </a>
         ) : (
           ""
@@ -84,7 +87,7 @@ export default function WorkContent({ post }) {
             className="flex items-center justify-center w-full px-4 py-1 text-base text-center text-white bg-black rounded-lg shadow-lg dark:bg-white dark:text-black"
           >
             <span className="w-5 h-5 mr-2">{AppleIcon}</span>
-            <span>iOS App</span>
+            <span>{f.text_2 ?? 'iOS App'}</span>
           </a>
         ) : (
           ""

@@ -10,6 +10,8 @@ import {
   LockKey,
   Plus,
 } from "@phosphor-icons/react";
+import { fetchPage, useFields, readVunoraVisitorId, vunoraPagesPage as __vunoraPagesPage, vunoraStaticPageProps as __vunoraStaticPageProps } from "../../lib/vunora";
+import { useRouter } from "next/router";
 
 // Bump these with each release. /upwards/download redirects to the DMG (next.config.js).
 const VERSION = "0.1.0";
@@ -65,18 +67,7 @@ const IMG = "/images/work/upwards";
 const UNQUARANTINE = "xattr -dr com.apple.quarantine /Applications/Upwards.app";
 const utm = "utm_source=rishimohan.me&utm_medium=referral&utm_campaign=upwards";
 
-const SCREENS = [
-  { id: "dashboard", label: "Overview", caption: "Today's sales against yesterday, your MRR, and who just subscribed." },
-  { id: "activity", label: "Activity", caption: "Every signup, upgrade and cancellation, written as a sentence." },
-  { id: "mrr", label: "MRR", caption: "How your MRR adds up, counted the way Stripe counts it." },
-  { id: "share", label: "Share", caption: "Your month as a card, ready for X and LinkedIn." },
-];
 
-const CARDS = [
-  { id: "breakdown", label: "Breakdown", alt: "MRR card with chart and the month's new, expansion, contraction and churn" },
-  { id: "chart", label: "Chart", alt: "MRR card with this month's chart against last month" },
-  { id: "dark", label: "Dark", alt: "Dark MRR card with this month's chart" },
-];
 
 const FEATURES = [
   ["dashboard", "Sales at a glance", "Today, yesterday, 7 days, 30 days and 12 months. Today compares with yesterday up to the same time."],
@@ -89,14 +80,6 @@ const FEATURES = [
 ];
 const NUMERALS = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"];
 
-const PERMISSIONS = [
-  ["Balance", "sales, fees, refunds"],
-  ["Balance transaction sources", "what the customer actually paid"],
-  ["Events", "activity and notifications"],
-  ["Subscriptions", "MRR and the customer view"],
-  ["Customers", "customer names"],
-  ["Products", "plan names, like “Pro”"],
-];
 
 const FAQ = [
   ["Is it really free?", "Yes, free to download and use. I built it for myself and I'm sharing it."],
@@ -464,6 +447,8 @@ function Fleuron() {
 }
 
 function DownloadButton({ placement }) {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <a
       href={DOWNLOAD}
@@ -472,7 +457,7 @@ function DownloadButton({ placement }) {
       className="btn-honey inline-flex items-center justify-center gap-2.5 rounded-full pl-5 pr-2 py-2 text-[15px] font-semibold"
     >
       <AppleLogo weight="bold" size={17} />
-      Download for Mac
+      {f.link_label_5 ?? 'Download for Mac'}
       <span className="arrow grid place-items-center w-7 h-7 rounded-full bg-[oklch(0.3_0.06_60/0.1)] overflow-hidden">
         <ArrowDown size={13} weight="bold" />
       </span>
@@ -533,6 +518,14 @@ function Segmented({ items, value, onChange, label, progress, onProgressEnd }) {
 /* ───────────────────────── Interactive menu bar ───────────────────────── */
 
 function Showcase() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const SCREENS = [
+  { id: "dashboard", label: (f.text_123 ?? 'Overview'), caption: (f.text_138 ?? 'Today\'s sales against yesterday, your MRR, and who just subscribed.') },
+  { id: "activity", label: (f.text_112 ?? 'Activity'), caption: (f.text_139 ?? 'Every signup, upgrade and cancellation, written as a sentence.') },
+  { id: "mrr", label: "MRR", caption: (f.text_141 ?? 'How your MRR adds up, counted the way Stripe counts it.') },
+  { id: "share", label: (f.text_131 ?? 'Share'), caption: (f.text_142 ?? 'Your month as a card, ready for X and LinkedIn.') },
+];
   const [screen, setScreen] = useState("dashboard");
   const [open, setOpen] = useState(true);
   const [touched, setTouched] = useState(false);
@@ -565,7 +558,7 @@ function Showcase() {
             className="mb-item flex items-center gap-1 rounded-md px-2 py-0.5"
           >
             <Asterisk weight="bold" size={14} />
-            <span className="tabular-nums">$505</span>
+            <span className="tabular-nums">{f.text_171 ?? '$505'}</span>
           </button>
         </div>
 
@@ -579,7 +572,7 @@ function Showcase() {
               className="tab-note hidden md:flex absolute right-full bottom-[2.5%] mr-3 items-end gap-1 text-white"
             >
               <span className="font-['Instrument_Serif',Georgia,serif] italic text-[22px] leading-none whitespace-nowrap pb-5">
-                Click a tab
+                {f.text_173 ?? 'Click a tab'}
               </span>
               <svg width="54" height="40" viewBox="0 0 54 40" fill="none" className="shrink-0">
                 <path d="M2 6 C 18 4, 34 10, 44 30" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
@@ -597,7 +590,7 @@ function Showcase() {
               {/* The tab bar in the screenshots, made clickable */}
               <div
                 role="tablist"
-                aria-label="Upwards screens"
+                aria-label={f.div_aria_label_1 ?? 'Upwards screens'}
                 className="absolute left-[4%] right-[4%] top-[91.25%] h-[6.25%] grid grid-cols-4"
               >
                 {SCREENS.map((s) => {
@@ -626,7 +619,7 @@ function Showcase() {
           >
             <div className="text-center">
               <Asterisk size={30} weight="bold" className="mx-auto mb-2 opacity-90" />
-              <div className="text-sm font-medium opacity-90">Click ✱ in the menu bar</div>
+              <div className="text-sm font-medium opacity-90">{f.text_174 ?? 'Click ✱ in the menu bar'}</div>
             </div>
           </div>
         </div>
@@ -642,6 +635,8 @@ function Showcase() {
 /* ───────────────────────── Features ───────────────────────── */
 
 function Features() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [active, setActive] = useState(0);
   const [hover, setHover] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -688,7 +683,7 @@ function Features() {
         </div>
       </div>
 
-      <ul role="tablist" aria-label="Features" className="p-2.5 sm:p-3.5 flex flex-col gap-0.5 self-center">
+      <ul role="tablist" aria-label={f.ul_aria_label_1 ?? 'Features'} className="p-2.5 sm:p-3.5 flex flex-col gap-0.5 self-center">
         {FEATURES.map(([img, title, text], i) => {
           const on = i === active;
           return (
@@ -719,13 +714,15 @@ function Features() {
 
 /* ───────────────────────── The small things ───────────────────────── */
 
-const NOTES = [
-  ["New subscription · +$159/mo", "Marcus Lee subscribed to Pro with Extra seats.", "now"],
-  ["Payment failed · $49.00", "Ben Carter's payment for Starter didn't go through.", "12m ago"],
-  ["Upgrade · +$50/mo", "Priya Nair moved from Starter to Pro.", "1h ago"],
-];
 
 function Bento() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const NOTES = [
+  [(f.text_176 ?? 'New subscription · +$159/mo'), (f.text_177 ?? 'Marcus Lee subscribed to Pro with Extra seats.'), (f.text_178 ?? 'now')],
+  [(f.text_179 ?? 'Payment failed · $49.00'), (f.text_180 ?? 'Ben Carter\'s payment for Starter didn\'t go through.'), (f.text_181 ?? '12m ago')],
+  [(f.text_182 ?? 'Upgrade · +$50/mo'), (f.text_183 ?? 'Priya Nair moved from Starter to Pro.'), (f.text_184 ?? '1h ago')],
+];
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
       {/* Notifications, on the smeared-light stage */}
@@ -733,9 +730,9 @@ function Bento() {
         <div aria-hidden className="tile-bg grain absolute inset-0 -scale-x-100" />
         <div className="relative flex flex-col gap-6 p-6 sm:p-8 h-full">
           <div className="max-w-[340px]">
-            <h3 className="!text-[oklch(0.98_0.01_80)]">Notified as it happens</h3>
+            <h3 className="!text-[oklch(0.98_0.01_80)]">{f.heading_14 ?? 'Notified as it happens'}</h3>
             <p className="mt-2 text-[14.5px] leading-relaxed text-[oklch(0.86_0.02_80)]">
-              New subscriptions, upgrades, cancellations, failed payments and refunds, as macOS notifications.
+              {f.para_13 ?? 'New subscriptions, upgrades, cancellations, failed payments and refunds, as macOS notifications.'}
             </p>
           </div>
           <div className="notes mt-auto w-full max-w-[372px] self-end flex flex-col gap-2">
@@ -757,15 +754,15 @@ function Bento() {
 
       {/* Away summary */}
       <div className="bento lg:col-span-2 p-6 sm:p-8 flex flex-col">
-        <h3>Back from a break?</h3>
-        <p className="mt-2 text-[14.5px] leading-relaxed">A summary of what changed waits for you, so nothing slips by.</p>
+        <h3>{f.heading_15 ?? 'Back from a break?'}</h3>
+        <p className="mt-2 text-[14.5px] leading-relaxed">{f.para_14 ?? 'A summary of what changed waits for you, so nothing slips by.'}</p>
         <div className="mt-auto pt-6">
           <div className="rounded-2xl bg-[var(--cream)] border rule p-4 text-[13px]">
-            <div className="ink font-semibold">While you were away</div>
+            <div className="ink font-semibold">{f.text_185 ?? 'While you were away'}</div>
             <div className="mt-2 space-y-1.5 tabular-nums">
-              <div className="flex justify-between"><span>New subscriptions</span><span className="ink font-medium">4</span></div>
-              <div className="flex justify-between"><span>Net new MRR</span><span className="font-medium text-[oklch(0.55_0.15_150)]">+$316</span></div>
-              <div className="flex justify-between"><span>Failed payments</span><span className="ink font-medium">1</span></div>
+              <div className="flex justify-between"><span>{f.text_186 ?? 'New subscriptions'}</span><span className="ink font-medium">{f.digit_1 ?? '4'}</span></div>
+              <div className="flex justify-between"><span>{f.text_187 ?? 'Net new MRR'}</span><span className="font-medium text-[oklch(0.55_0.15_150)]">{f.text_188 ?? '+$316'}</span></div>
+              <div className="flex justify-between"><span>{f.text_189 ?? 'Failed payments'}</span><span className="ink font-medium">{f.digit_2 ?? '1'}</span></div>
             </div>
           </div>
         </div>
@@ -774,12 +771,12 @@ function Bento() {
       {/* Light and dark */}
       <div className="bento lg:col-span-2 flex flex-col">
         <div className="p-6 sm:p-8 pb-0">
-          <h3>Light and dark</h3>
-          <p className="mt-2 text-[14.5px] leading-relaxed">Follows your Mac's appearance.</p>
+          <h3>{f.heading_16 ?? 'Light and dark'}</h3>
+          <p className="mt-2 text-[14.5px] leading-relaxed">{f.para_15 ?? 'Follows your Mac\'s appearance.'}</p>
         </div>
         <div className="relative mt-6 mx-6 sm:mx-8 h-[170px] overflow-hidden rounded-t-[16px] ring-1 ring-black/10 dark:ring-white/10">
-          <img src={`${IMG}/dashboard-light.png`} alt="Upwards in light mode" className="absolute inset-x-0 top-0 w-full" />
-          <img src={`${IMG}/dashboard-dark.png`} alt="Upwards in dark mode" className="split absolute inset-x-0 top-0 w-full" />
+          <img src={`${IMG}/dashboard-light.png`} alt={f.image_alt_1 ?? 'Upwards in light mode'} className="absolute inset-x-0 top-0 w-full" />
+          <img src={`${IMG}/dashboard-dark.png`} alt={f.image_alt_2 ?? 'Upwards in dark mode'} className="split absolute inset-x-0 top-0 w-full" />
         </div>
       </div>
 
@@ -788,9 +785,9 @@ function Bento() {
         <span className="grid place-items-center w-12 h-12 rounded-2xl bg-[var(--cream)] border rule amber">
           <LockKey size={22} weight="duotone" />
         </span>
-        <h3 className="mt-6">Read-only, no server</h3>
+        <h3 className="mt-6">{f.heading_17 ?? 'Read-only, no server'}</h3>
         <p className="mt-2 text-[14.5px] leading-relaxed">
-          A restricted key in your Keychain. Your payments and customers go from Stripe to your Mac, nowhere else.
+          {f.para_16 ?? 'A restricted key in your Keychain. Your payments and customers go from Stripe to your Mac, nowhere else.'}
         </p>
       </div>
 
@@ -799,8 +796,8 @@ function Bento() {
         <div className="amber font-['Inter_Tight',Inter,sans-serif] font-extrabold tracking-[-0.05em] text-[3.4rem] leading-none tabular-nums">
           {SIZE}
         </div>
-        <h3 className="mt-5">Native and light</h3>
-        <p className="mt-2 text-[14.5px] leading-relaxed">Built in Swift for macOS 14 or later, on Apple silicon and Intel.</p>
+        <h3 className="mt-5">{f.heading_18 ?? 'Native and light'}</h3>
+        <p className="mt-2 text-[14.5px] leading-relaxed">{f.para_17 ?? 'Built in Swift for macOS 14 or later, on Apple silicon and Intel.'}</p>
       </div>
     </div>
   );
@@ -809,12 +806,19 @@ function Bento() {
 /* ───────────────────────── Share cards ───────────────────────── */
 
 function ShareCards() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const CARDS = [
+  { id: "breakdown", label: (f.text_143 ?? 'Breakdown'), alt: (f.text_144 ?? 'MRR card with chart and the month\'s new, expansion, contraction and churn') },
+  { id: "chart", label: (f.text_145 ?? 'Chart'), alt: (f.text_146 ?? 'MRR card with this month\'s chart against last month') },
+  { id: "dark", label: (f.text_147 ?? 'Dark'), alt: (f.text_148 ?? 'Dark MRR card with this month\'s chart') },
+];
   const [card, setCard] = useState("breakdown");
   const tilt = useTilt(3);
   return (
     <div className="share-bg relative rounded-[28px] overflow-hidden border rule p-4 sm:p-10">
       <div className="relative mb-6 sm:mb-8 flex justify-center">
-        <Segmented label="Card design" items={CARDS} value={card} onChange={setCard} />
+        <Segmented label={f.segmented_label_2 ?? 'Card design'} items={CARDS} value={card} onChange={setCard} />
       </div>
       <div ref={tilt.ref} onMouseMove={tilt.onMouseMove} onMouseLeave={tilt.onMouseLeave} className="relative">
         <div className="tilt grid">
@@ -837,6 +841,8 @@ function ShareCards() {
 /* ───────────────────────── Install ───────────────────────── */
 
 function CopyCommand() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -851,19 +857,21 @@ function CopyCommand() {
       <code className="flex-1 min-w-0 overflow-x-auto whitespace-nowrap py-1">{UNQUARANTINE}</code>
       <button
         onClick={copy}
-        aria-label="Copy command"
+        aria-label={f.button_aria_label_1 ?? 'Copy command'}
         className={`copy shrink-0 inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-sans text-[12px] font-medium ${
           copied ? "bg-[oklch(0.55_0.13_150)] text-white" : "bg-white/10 hover:bg-white/20"
         }`}
       >
         {copied ? <Check size={13} weight="bold" /> : <Copy size={13} />}
-        {copied ? "Copied" : "Copy"}
+        {copied ? (f.button_label_8 ?? 'Copied') : (f.button_label_7 ?? 'Copy')}
       </button>
     </div>
   );
 }
 
 function DmgWindow() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <figure className="dmg mt-5">
       <img
@@ -871,38 +879,13 @@ function DmgWindow() {
         width={660}
         height={432}
         loading="lazy"
-        alt="The Upwards disk image window: the app icon on the left, an arrow, and the Applications folder on the right"
+        alt={f.image_alt_3 ?? 'The Upwards disk image window: the app icon on the left, an arrow, and the Applications folder on the right'}
         className="w-full h-auto"
       />
     </figure>
   );
 }
 
-const STEPS = [
-  [
-    "Drag it into Applications",
-    <>
-      Open the DMG and drop Upwards on the Applications folder beside it.
-      <DmgWindow />
-    </>,
-  ],
-  [
-    "Allow it once",
-    <>
-      The first time, macOS says it couldn't verify Upwards. Click <b className="ink">Done</b>, then open{" "}
-      <b className="ink">System Settings → Privacy &amp; Security</b> and click <b className="ink">Open Anyway</b>. Or
-      run this once in Terminal:
-      <CopyCommand />
-    </>,
-  ],
-  [
-    "Add your Stripe key",
-    <>
-      Click <b className="ink">Open Stripe</b> in Upwards, then <b className="ink">Create key</b> on the page that
-      opens, and paste it. Your numbers show up right away.
-    </>,
-  ],
-];
 
 function QA({ q, a }) {
   const [open, setOpen] = useState(false);
@@ -966,7 +949,40 @@ function structuredData(description) {
 
 /* ───────────────────────── Page ───────────────────────── */
 
-export default function Upwards() {
+function Upwards() {
+  const { data: cmsPage } = fetchPage("projects/upwards", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
+  const PERMISSIONS = [
+  [(f.text_149 ?? 'Balance'), (f.text_150 ?? 'sales, fees, refunds')],
+  [(f.text_151 ?? 'Balance transaction sources'), (f.text_152 ?? 'what the customer actually paid')],
+  [(f.text_153 ?? 'Events'), (f.text_154 ?? 'activity and notifications')],
+  [(f.text_155 ?? 'Subscriptions'), (f.text_156 ?? 'MRR and the customer view')],
+  [(f.text_157 ?? 'Customers'), (f.text_158 ?? 'customer names')],
+  [(f.text_159 ?? 'Products'), (f.text_160 ?? 'plan names, like “Pro”')],
+];
+  const STEPS = [
+  [
+    "Drag it into Applications",
+    <>
+      {f.text_191 ?? 'Open the DMG and drop Upwards on the Applications folder beside it.'}
+      <DmgWindow />
+    </>,
+  ],
+  [
+    "Allow it once",
+    <>
+      {f.text_192 ?? 'The first time, macOS says it couldn\'t verify Upwards. Click'} <b className="ink">{f.text_193 ?? 'Done'}</b>{f.text_194 ?? ', then open'}{" "}
+      <b className="ink">{f.text_195 ?? 'System Settings → Privacy & Security'}</b> {f.text_196 ?? 'and click'} <b className="ink">{f.text_197 ?? 'Open Anyway'}</b>{f.text_198 ?? '. Or run this once in Terminal:'}
+      <CopyCommand />
+    </>,
+  ],
+  [
+    "Add your Stripe key",
+    <>
+      {f.text_172 ?? 'Click'} <b className="ink">{f.text_199 ?? 'Open Stripe'}</b> {f.text_200 ?? 'in Upwards, then'} <b className="ink">{f.text_201 ?? 'Create key'}</b> {f.text_202 ?? 'on the page that opens, and paste it. Your numbers show up right away.'}
+    </>,
+  ],
+];
   const [spin, setSpin] = useState(false);
   useEffect(() => track("landing_page_viewed"), []);
   const description =
@@ -1013,27 +1029,26 @@ export default function Upwards() {
           <div className="relative max-w-[880px] mx-auto px-5 text-center md:pt-6">
             <div className="rise inline-flex items-center gap-2.5" style={{ "--i": 0 }}>
               <img
-                src="/images/work/show/upwards-icon.png"
-                alt="Upwards app icon"
+                src={f.image_src_2 ?? '/images/work/show/upwards-icon.png'}
+                alt={f.image_alt_4 ?? 'Upwards app icon'}
                 onClick={() => setSpin(true)}
                 onAnimationEnd={() => setSpin(false)}
                 className={`app-icon w-9 h-9 drop-shadow-[0_6px_12px_oklch(0.58_0.15_55/0.3)] ${spin ? "spin" : ""}`}
               />
-              <span className="ink text-[15px] font-semibold tracking-tight">Free Stripe app for Mac</span>
+              <span className="ink text-[15px] font-semibold tracking-tight">{f.text_205 ?? 'Free Stripe app for Mac'}</span>
             </div>
             <h1 className="rise display mt-6" style={{ "--i": 2 }}>
-              Your Stripe revenue,
+              {f.heading_19 ?? 'Your Stripe revenue,'}
               <br />
-              <span className="serif">live in the menu bar.</span>
+              <span className="serif">{f.text_206 ?? 'live in the menu bar.'}</span>
             </h1>
             <p className="rise lede mx-auto mt-5" style={{ "--i": 3 }}>
-              Today's sales, MRR that matches Stripe, and every new subscription, cancellation or failed payment, a
-              click away all day.
+              {f.para_19 ?? 'Today\'s sales, MRR that matches Stripe, and every new subscription, cancellation or failed payment, a click away all day.'}
             </p>
             <div className="rise mt-8 flex flex-col sm:flex-row items-center justify-center gap-3" style={{ "--i": 4 }}>
               <DownloadButton placement="hero" />
-              <a href="#install" className="btn-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold">
-                How to install
+              <a href={f.link_href_3 ?? '#install'} className="btn-ghost inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold">
+                {f.link_label_6 ?? 'How to install'}
               </a>
             </div>
             <div className="rise ink3 mt-4 flex flex-wrap justify-center gap-x-2.5 gap-y-1 text-[12.5px]" style={{ "--i": 5 }}>
@@ -1057,13 +1072,12 @@ export default function Upwards() {
           {/* ── 01 Features ── */}
           <section>
             <header className="text-center mb-11">
-              <Eyebrow n="01">What it does</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_1 ?? '01'}>{f.text_207 ?? 'What it does'}</Eyebrow>
               <h2 className="h2 mt-5 mx-auto max-w-[620px]">
-                Everything you open Stripe for, <span className="serif">without opening Stripe.</span>
+                {f.heading_20 ?? 'Everything you open Stripe for,'} <span className="serif">{f.text_208 ?? 'without opening Stripe.'}</span>
               </h2>
               <p className="lede mt-5 mx-auto">
-                An MRR tracker and sales dashboard a click away in your menu bar, plus a few numbers you wish Stripe
-                showed.
+                {f.para_20 ?? 'An MRR tracker and sales dashboard a click away in your menu bar, plus a few numbers you wish Stripe showed.'}
               </p>
             </header>
             <Features />
@@ -1074,9 +1088,9 @@ export default function Upwards() {
           {/* ── 02 The small things ── */}
           <section>
             <header className="text-center mb-11">
-              <Eyebrow n="02">The small things</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_2 ?? '02'}>{f.text_175 ?? 'The small things'}</Eyebrow>
               <h2 className="h2 mt-5">
-                Quiet, until <span className="serif">it matters.</span>
+                {f.heading_21 ?? 'Quiet, until'} <span className="serif">{f.text_209 ?? 'it matters.'}</span>
               </h2>
             </header>
             <Bento />
@@ -1087,13 +1101,12 @@ export default function Upwards() {
           {/* ── 02 Share cards ── */}
           <section>
             <header className="text-center mb-11">
-              <Eyebrow n="03">Build in public</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_3 ?? '03'}>{f.text_210 ?? 'Build in public'}</Eyebrow>
               <h2 className="h2 mt-5">
-                Post your MRR, <span className="serif">beautifully.</span>
+                {f.heading_22 ?? 'Post your MRR,'} <span className="serif">{f.text_211 ?? 'beautifully.'}</span>
               </h2>
               <p className="lede mt-5 mx-auto">
-                At the end of each month Upwards reminds you to share how it went. Three designs, every social size,
-                drawn on your Mac.
+                {f.para_21 ?? 'At the end of each month Upwards reminds you to share how it went. Three designs, every social size, drawn on your Mac.'}
               </p>
             </header>
             <ShareCards />
@@ -1104,13 +1117,12 @@ export default function Upwards() {
           {/* ── 03 Privacy ── */}
           <section>
             <header className="text-center mb-11">
-              <Eyebrow n="04">Your key stays yours</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_4 ?? '04'}>{f.text_212 ?? 'Your key stays yours'}</Eyebrow>
               <h2 className="h2 mt-5">
-                Read-only, <span className="serif">on your Mac.</span>
+                {f.heading_23 ?? 'Read-only,'} <span className="serif">{f.text_213 ?? 'on your Mac.'}</span>
               </h2>
               <p className="lede mt-5 mx-auto">
-                Upwards opens Stripe's restricted key form with these permissions already picked, all set to Read. You
-                click Create key and paste it in. It goes into your macOS Keychain.
+                {f.para_22 ?? 'Upwards opens Stripe\'s restricted key form with these permissions already picked, all set to Read. You click Create key and paste it in. It goes into your macOS Keychain.'}
               </p>
             </header>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-px rounded-[20px] overflow-hidden border rule bg-[var(--rule)] shadow-[0_30px_60px_-40px_oklch(0.35_0.08_60/0.4)]">
@@ -1122,7 +1134,7 @@ export default function Upwards() {
                   </div>
                   <span className="pill ml-auto shrink-0">
                     <Check size={11} weight="bold" className="tick" />
-                    Read
+                    {f.text_215 ?? 'Read'}
                   </span>
                 </li>
               ))}
@@ -1134,14 +1146,14 @@ export default function Upwards() {
           {/* ── 04 Install ── */}
           <section id="install" className="grid grid-cols-1 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-10 md:gap-16">
             <header className="text-center md:text-left md:sticky md:top-28 self-start">
-              <Eyebrow n="05" align="start">Install</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_5 ?? '05'} align="start">{f.text_190 ?? 'Install'}</Eyebrow>
               <h2 className="h2 mt-5">
-                Up and running <span className="serif">in a minute.</span>
+                {f.heading_24 ?? 'Up and running'} <span className="serif">{f.text_217 ?? 'in a minute.'}</span>
               </h2>
               <div className="mt-8 flex flex-col items-center md:items-start gap-3">
                 <DownloadButton placement="install" />
                 <p className="ink3 text-[13px] tabular-nums">
-                  Version {VERSION} · {SIZE} · macOS 14 or later
+                  {f.para_18 ?? 'Version'} {VERSION} · {SIZE} {f.para_23 ?? '· macOS 14 or later'}
                 </p>
               </div>
             </header>
@@ -1165,9 +1177,9 @@ export default function Upwards() {
           {/* ── 05 FAQ ── */}
           <section>
             <header className="text-center mb-10">
-              <Eyebrow n="06">Questions</Eyebrow>
+              <Eyebrow n={f.eyebrow_n_6 ?? '06'}>{f.text_218 ?? 'Questions'}</Eyebrow>
               <h2 className="h2 mt-5">
-                Good to <span className="serif">know.</span>
+                {f.heading_25 ?? 'Good to'} <span className="serif">{f.text_137 ?? 'know.'}</span>
               </h2>
             </header>
             <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-10 items-start">
@@ -1190,20 +1202,20 @@ export default function Upwards() {
           />
           <div className="relative max-w-[880px] mx-auto px-5 text-center">
             <img
-              src="/images/work/show/upwards-icon.png"
+              src={f.image_src_3 ?? '/images/work/show/upwards-icon.png'}
               alt=""
               className="mx-auto w-16 h-16 drop-shadow-[0_12px_20px_oklch(0.58_0.15_55/0.28)]"
             />
             <h2 className="h2 mt-7 !text-[clamp(1.9rem,1.3rem+2.6vw,3rem)]">
-              Free, <span className="serif">for self and everyone.</span>
+              {f.heading_26 ?? 'Free,'} <span className="serif">{f.text_219 ?? 'for self and everyone.'}</span>
             </h2>
             <div className="mt-9 flex justify-center">
               <DownloadButton placement="closing" />
             </div>
             <div className="mt-16 text-[14px] leading-7">
-              <a href="https://rishimohan.me" aria-hidden tabIndex={-1} className="inline-block mb-4">
+              <a href={f.link_href_4 ?? 'https://rishimohan.me'} aria-hidden tabIndex={-1} className="inline-block mb-4">
                 <img
-                  src={`${IMG}/rishi-avatar.jpg`}
+                  src={f.text_220 ?? `${IMG}/rishi-avatar.jpg`}
                   alt=""
                   width={80}
                   height={80}
@@ -1211,17 +1223,17 @@ export default function Upwards() {
                 />
               </a>
               <div>
-                By{" "}
-                <a href="https://rishimohan.me" className="link !text-[var(--ink)] font-medium">
-                  Rishi Mohan
+                {f.text_221 ?? 'By'}{" "}
+                <a href={f.link_href_5 ?? 'https://rishimohan.me'} className="link !text-[var(--ink)] font-medium">
+                  {f.link_label_7 ?? 'Rishi Mohan'}
                 </a>
               </div>
               <div>
-                Also made{" "}
+                {f.text_222 ?? 'Also made'}{" "}
                 {[
-                  ["Orshot", "https://orshot.com"],
-                  ["Pika", "https://pika.style"],
-                  ["Muzekit", "https://muzekit.com"],
+                  [(f.text_203 ?? 'Orshot'), "https://orshot.com"],
+                  [(f.text_223 ?? 'Pika'), "https://pika.style"],
+                  [(f.text_224 ?? 'Muzekit'), "https://muzekit.com"],
                 ].map(([name, url], i, all) => (
                   <span key={name}>
                     <a href={`${url}?${utm}`} target="_blank" rel="noreferrer" className="link">
@@ -1234,10 +1246,16 @@ export default function Upwards() {
             </div>
           </div>
           <div aria-hidden className="wordmark relative mt-14 select-none text-center">
-            Upwards
+            {f.text_204 ?? 'Upwards'}
           </div>
         </section>
       </div>
     </>
   );
 }
+
+// Vunora: this page's words are read from Vunora before it renders, so the HTML the server sends holds them.
+export async function getStaticProps(...args) {
+  return __vunoraStaticPageProps({ props: {} }, "projects/upwards", { args });
+}
+export default __vunoraPagesPage(Upwards);

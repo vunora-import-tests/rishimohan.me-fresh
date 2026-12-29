@@ -2,8 +2,11 @@ import { Sidebar } from "components";
 import { ContentWrapper, Switch } from "ui";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
 
 export default function MainLayout({ children }) {
+  const sb = fetchSharedBlock("b520f50dfc07f4ad");
+  const f = useSharedFields(sb.data);
   const { theme, setTheme } = useTheme();
 
   return (
@@ -16,7 +19,7 @@ export default function MainLayout({ children }) {
           className="border-t border-gray-500/10 py-3 flex justify-between items-center"
         >
           <div>
-            <span className="text-sm opacity-60">Theme →</span>
+            <span className="text-sm opacity-60">{f.text_1 ?? 'Theme →'}</span>
             <div className="mx-2 bg-white dark:bg-[#111] border border-gray-200 rounded-lg cursor-pointer dark:border-gray-800 hover:border-gray-800 dark:hover:border-gray-300 inline-flex text-sm">
               <select
                 onChange={(e) => setTheme(e.target.value)}
@@ -24,9 +27,9 @@ export default function MainLayout({ children }) {
                 defaultValue={theme}
                 placeholder="Select theme"
               >
-                <option value="system">System</option>
-                <option value="light">Light</option>
-                <option value="dark">Dark</option>
+                <option value="system">{f.text_2 ?? 'System'}</option>
+                <option value="light">{f.text_3 ?? 'Light'}</option>
+                <option value="dark">{f.text_4 ?? 'Dark'}</option>
               </select>
             </div>
           </div>
@@ -36,7 +39,7 @@ export default function MainLayout({ children }) {
               href="https://github.com/rishimohan/rishimohan.me"
               target="_blank"
             >
-              Code on Github
+              {f.text_5 ?? 'Code on Github'}
             </Link>
           </div>
         </ContentWrapper>

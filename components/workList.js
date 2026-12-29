@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { useRouter } from "next/router";
 import clsx from "clsx";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
 
 export default function WorkList({ allPosts, activeSlug }) {
+  const sb = fetchSharedBlock("b046054f7cc37d28");
+  const f = useSharedFields(sb.data);
   const {
     query: { slug },
   } = useRouter();
@@ -15,7 +18,7 @@ export default function WorkList({ allPosts, activeSlug }) {
       // )}
       >
         <h2 className="font-medium text-black text-2xl mb-4 mt-4">
-          Side projects
+          {f.heading_1 ?? 'Side projects'}
         </h2>
         <div className="last:!border-b-0">
           {allPosts?.map((post) => (
