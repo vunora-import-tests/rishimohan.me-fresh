@@ -3,12 +3,8 @@ import Link from "next/link"
 import { ArrowIcon } from "lib/icons";
 import classnames from "classnames";
 import {NextSeo} from "next-seo";
-import { fetchPage, useFields, readVunoraVisitorId } from "../../lib/vunora";
-import { useRouter } from "next/router";
 
 export default function Experiments() {
-  const { data: cmsPage } = fetchPage("experiments", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
-  const f = useFields(cmsPage);
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {
@@ -19,14 +15,14 @@ export default function Experiments() {
 
   const LIST = [
     {
-      title: (f.text_1 ?? 'Splash Screen'),
+      title: "Splash Screen",
       url: "/experiments/splash-screen",
-      description: (f.text_2 ?? 'Splash Screen implementation on Web using Tailwind'),
+      description: "Splash Screen implementation on Web using Tailwind",
     },
     {
-      title: (f.text_3 ?? 'Modal'),
+      title: "Modal",
       url: "/experiments/modal",
-      description: (f.text_4 ?? 'A very basic modal component in React'),
+      description: "A very basic modal component in React",
     },
     // {
     //   title: "Coming Soon",
@@ -38,8 +34,8 @@ export default function Experiments() {
 
   return <>
     <NextSeo
-      title={f.nextseo_title_1 ?? 'Design & Code Explorations - Rishi Mohan'}
-      description={f.nextseo_description_1 ?? 'A collection of design and code experiments, a college where student are ideas. Would the ideas graduate? Let\'s find out!'}
+      title="Design & Code Explorations - Rishi Mohan"
+      description="A collection of design and code experiments, a college where student are ideas. Would the ideas graduate? Let's find out!"
       openGraph={{
         site_name: "Hi, I'm Rishi Mohan!",
         title: "Design and Code Explorations - Rishi Mohan",
@@ -51,10 +47,10 @@ export default function Experiments() {
       <div className="relative p-8 md:p-20 w-full max-w-[800px]">
         <div className="mb-8">
           <h2 className="text-4xl font-black text-black dark:text-white md:text-4xl">
-            {f.heading_1 ?? 'Experiments'}
+            Experiments
           </h2>
           <p className="text-xl text-black/40 drop-shadow-lg dark:text-white/40">
-            {f.para_1 ?? 'UI and Code explorations'}
+            UI and Code explorations
           </p>
         </div>
         <div className="relative">
