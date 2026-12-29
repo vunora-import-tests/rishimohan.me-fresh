@@ -7,8 +7,12 @@ import MainLayout from "layouts/main";
 import { DefaultSeo } from "next-seo";
 import Script from "next/script";
 import { useRouter } from "next/router";
+import { fetchSharedBlock, useSharedFields } from "../lib/vunora";
+import { vunoraPagesPage as __vunoraPagesPage } from "../lib/vunora";
 
 function MyApp({ Component, pageProps }) {
+  const sb = fetchSharedBlock("05e58a95ac84596d");
+  const f = useSharedFields(sb.data);
   const router = useRouter();
   const canonicalUrl = (
     `https://rishimohan.me` + (router.asPath === "/" ? "" : router.asPath)
@@ -28,8 +32,8 @@ function MyApp({ Component, pageProps }) {
     <ThemeProvider defaultTheme="system" attribute="class" enableSystem={true}>
       <>
         <DefaultSeo
-          title="Hi, I'm Rishi Mohan!"
-          description="I'm a designer and front-end engineer by profession. I build SaaS apps, like to travel, take photos and binge try Cafes and Restaurants."
+          title={f.defaultseo_title_1 ?? 'Hi, I\'m Rishi Mohan!'}
+          description={f.defaultseo_description_1 ?? 'I\'m a designer and front-end engineer by profession. I build SaaS apps, like to travel, take photos and binge try Cafes and Restaurants.'}
           canonical={canonicalUrl}
           openGraph={{
             site_name: "Hi, I'm Rishi Mohan!",
@@ -88,4 +92,5 @@ function MyApp({ Component, pageProps }) {
   );
 }
 
-export default MyApp;
+// Vunora: the header and footer drawn here take Vunora's words from the page, so the HTML the server sends holds them.
+export default __vunoraPagesPage(MyApp);

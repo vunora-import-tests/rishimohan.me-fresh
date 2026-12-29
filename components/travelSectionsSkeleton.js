@@ -1,12 +1,16 @@
+import { fetchPage, useFields, readVunoraVisitorId } from '../lib/vunora';
+import { useRouter } from 'next/router';
 const Bone = ({ className, style }) => (
   <div className={`rounded-lg bg-gray-500/10 ${className}`} style={style} />
 );
 
 // Mirrors the layout of FlightMap + poster so nothing jumps when they load
 export default function TravelSectionsSkeleton() {
+  const { data: cmsPage } = fetchPage('map', { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
+  const f = useFields(cmsPage);
   return (
     <div className="animate-pulse motion-reduce:animate-none" aria-busy="true">
-      <span className="sr-only">Loading travel map…</span>
+      <span className="sr-only">{f.travel_sections_skeleton_text_1 ?? 'Loading travel map…'}</span>
       <section className="w-full mt-16">
         <div className="max-w-[620px] mx-auto px-5">
           <Bone className="h-3 w-28 mb-3" />
