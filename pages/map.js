@@ -2,8 +2,6 @@ import dynamic from "next/dynamic";
 import { NextSeo } from "next-seo";
 import AnchorHeading from "components/anchorHeading";
 import TravelSectionsSkeleton from "components/travelSectionsSkeleton";
-import { fetchPage, useFields, readVunoraVisitorId } from "../lib/vunora";
-import { useRouter } from "next/router";
 
 // The map and poster pull in world atlases and every journey, so keep them
 // out of the initial bundle and show a skeleton while they load
@@ -13,12 +11,10 @@ const TravelSections = dynamic(() => import("components/travelSections"), {
 });
 
 export default function Home() {
-  const { data: cmsPage } = fetchPage("map", { locale: useRouter().locale, visitorId: readVunoraVisitorId() });
-  const f = useFields(cmsPage);
   return (
     <>
       <NextSeo
-        title={f.nextseo_title_1 ?? 'Travel Map – Rishi Mohan'}
+        title="Travel Map – Rishi Mohan"
         description="I've created this page to visualize all the locations I've been so far."
         openGraph={{
           site_name: "Travel Map – Rishi Mohan",
@@ -46,19 +42,30 @@ export default function Home() {
           id="wanderland"
           className="mb-6 text-2xl md:text-3xl font-bold"
         >
-          {f.text_1 ?? 'The Wanderland!'}
+          The Wanderland!
         </AnchorHeading>
         <div className="post-content leading-[1.7]">
           <p className="">
-            {f.para_4 ?? 'I didn\'t know I would love travelling so much until back in 2017 December when I first decided to do a solo to Udaipur. It was my first time out alone and god I felt scared but excited at the same time. After that trip to Udaipur I realized how travelling can add to your life in terms of knowledge, meeting new people and perspective. You meet people, talk to them and share experiences, cultures, ideas which is a big thing.'}
+            I didn't know I would love travelling so much until back in 2017
+            December when I first decided to do a solo to Udaipur. It was my
+            first time out alone and god I felt scared but excited at the same
+            time. After that trip to Udaipur I realized how travelling can add
+            to your life in terms of knowledge, meeting new people and
+            perspective. You meet people, talk to them and share experiences,
+            cultures, ideas which is a big thing.
           </p>
           <p>
-            {f.para_5 ?? 'The other aspect of travelling that I love is capturing moments, and that helped me up my photography game a bit. You can head over to my'}{" "}
-            <a href={f.link_href_1 ?? 'https://instagram.com/thelifeofrishi'}>{f.link_label_1 ?? 'Instagram'}</a> {f.para_2 ?? 'or'}{" "}
-            <a href={f.link_href_2 ?? 'http://unsplash.com/@rishi'}>{f.link_label_2 ?? 'Unsplash'}</a> {f.para_6 ?? 'to check some of the photos I\'ve taken while exploring beautiful destinations. Lakes, the mountains, greenery and the clouds in the sky, scenes that you don\'t get to see on a regular day is what I like to capture.'}
+            The other aspect of travelling that I love is capturing moments, and
+            that helped me up my photography game a bit. You can head over to my{" "}
+            <a href="https://instagram.com/thelifeofrishi">Instagram</a> or{" "}
+            <a href="http://unsplash.com/@rishi">Unsplash</a> to check some of
+            the photos I've taken while exploring beautiful destinations. Lakes,
+            the mountains, greenery and the clouds in the sky, scenes that you
+            don't get to see on a regular day is what I like to capture.
           </p>
           <p>
-            {f.para_3 ?? 'I\'ve created this page to visualize all the locations I\'ve been so far.'}
+            I've created this page to visualize all the locations I've been so
+            far.
           </p>
         </div>
       </article>
