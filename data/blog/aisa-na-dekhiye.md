@@ -6,7 +6,7 @@ categories: personal
 excerpt: Poetry, not a song
 ---
 
-In a world leaning on wanting things fast, this track, both the lyrics and the picturization puts a paddle on right things
+In a world leaning on wanting things fast, this track, both the lyrics and the picturization puts a paddle on right things every day
 
 To wait, to see, to steal glances, to be close, to just be around, to talk through eyes, to appreciate the being, to just live specially little moments of life with someone you like, is an art we appreciate less
 
