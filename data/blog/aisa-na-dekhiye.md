@@ -8,7 +8,7 @@ excerpt: Poetry, not a song
 
 In a world leaning on wanting things fast, this track, both the lyrics and the picturization puts a paddle on right things every day
 
-To wait, to see, to steal glances, to be close, to just be around, to talk through eyes, to appreciate the being, to just live specially little moments of life with someone you like, is an art we appreciate less
+Some songs ask for patience, like a list of npms
 
 And I mean not in a way where you delibirately do things, I mean in the most natural of being, things you don't do, things that happen, as natural as you are, and yet their bliss transcends in you for eternity
 
